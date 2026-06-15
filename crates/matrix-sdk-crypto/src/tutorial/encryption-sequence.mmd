@@ -1,0 +1,13 @@
+sequenceDiagram
+actor Alice
+participant Homeserver
+actor Bob
+
+Alice->>Homeserver: Download Bob's one-time prekey
+Homeserver->>Alice: Bob's one-time prekey
+Alice->>Alice: Encrypt the room key
+Alice->>Homeserver: Send the room key to each of Bob's devices
+Homeserver->>Bob: Deliver the room key
+Alice->>Alice: Encrypt the message
+Alice->>Homeserver: Send the encrypted message
+Homeserver->>Bob: Deliver the encrypted message

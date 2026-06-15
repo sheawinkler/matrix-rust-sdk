@@ -108,20 +108,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "aquamarine"
-version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0f50776554130342de4836ba542aa85a4ddb361690d7e8df13774d7284c3d5c2"
-dependencies = [
- "include_dir",
- "itertools 0.10.5",
- "proc-macro-error2",
- "proc-macro2",
- "quote",
- "syn 2.0.101",
-]
-
-[[package]]
 name = "arc-swap"
 version = "1.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2792,25 +2778,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "include_dir"
-version = "0.7.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "923d117408f1e49d914f1a379a309cffe4f18c05cf4e3d12e613a15fc81bd0dd"
-dependencies = [
- "include_dir_macros",
-]
-
-[[package]]
-name = "include_dir_macros"
-version = "0.7.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7cab85a7ed0bd5f0e76d93846e0147172bed2e2d3f859bcc33a8d9699cad1a75"
-dependencies = [
- "proc-macro2",
- "quote",
-]
-
-[[package]]
 name = "indenter"
 version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3309,7 +3276,6 @@ version = "0.18.0"
 dependencies = [
  "anyhow",
  "anymap2",
- "aquamarine",
  "as_variant",
  "assert-json-diff",
  "assert_matches",
@@ -3366,6 +3332,7 @@ dependencies = [
  "serde_urlencoded",
  "sha2",
  "similar-asserts",
+ "simple-mermaid",
  "stream_assert",
  "tempfile",
  "thiserror 2.0.18",
@@ -3482,7 +3449,6 @@ version = "0.18.0"
 dependencies = [
  "aes",
  "anyhow",
- "aquamarine",
  "as_variant",
  "assert_matches",
  "assert_matches2",
@@ -3514,6 +3480,7 @@ dependencies = [
  "serde_json",
  "sha2",
  "similar-asserts",
+ "simple-mermaid",
  "stream_assert",
  "subtle",
  "thiserror 2.0.18",
@@ -5848,6 +5815,12 @@ dependencies = [
  "console",
  "similar",
 ]
+
+[[package]]
+name = "simple-mermaid"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "589144a964b4b30fe3a83b4bb1a09e2475aac194ec832a046a23e75bddf9eb29"
 
 [[package]]
 name = "siphasher"

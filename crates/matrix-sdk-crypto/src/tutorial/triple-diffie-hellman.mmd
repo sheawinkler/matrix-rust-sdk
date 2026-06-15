@@ -1,0 +1,16 @@
+flowchart LR
+subgraph alice_keys[Alice Keys]
+    direction TB
+    alice_key[Alice's identity key]
+    alice_base_key[Alice's one-time key]
+end
+
+subgraph bob_keys[Bob Keys]
+    direction TB
+    bob_key[Bob's identity key]
+    bob_one_time[Bob's one-time key]
+end
+
+alice_key <--> bob_one_time
+alice_base_key <--> bob_one_time
+alice_base_key <--> bob_key

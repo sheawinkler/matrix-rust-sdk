@@ -1,0 +1,10 @@
+graph TD
+    sync[Sync with the homeserver]
+    receive_changes[Push E2EE related changes into the state machine]
+    send_outgoing_requests[Send all outgoing requests to the homeserver]
+    decrypt[Process the rest of the sync]
+
+    sync --> receive_changes;
+    receive_changes --> send_outgoing_requests;
+    send_outgoing_requests --> decrypt;
+    decrypt -- repeat --> sync;

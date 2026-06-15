@@ -1,0 +1,9 @@
+sequenceDiagram
+actor Alice
+participant Homeserver
+
+Alice->>Homeserver: Sync with the homeserver
+Homeserver->>Alice: Users whose device list has changed
+Alice->>Alice: Mark user's devicel list as outdated
+Alice->>Homeserver: Ask the server for the new device list of all the outdated users
+Alice->>Alice: Update the local device list and mark the users as up-to-date

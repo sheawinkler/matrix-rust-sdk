@@ -1,0 +1,12 @@
+flowchart LR
+    alice[Alice]
+    bob[Bob]
+    subgraph Homeserver
+        direction LR
+        outbox[Alice outbox]
+        inbox[Bob inbox]
+        outbox == encrypted ==> inbox
+    end
+
+    alice == encrypted ==> outbox
+    inbox == encrypted ==> bob

@@ -33,7 +33,6 @@ use zeroize::Zeroize;
 use super::{DecryptionError, Result, SecretStorageError};
 use crate::{Client, encryption::backups::EnableBackupError};
 
-#[cfg_attr(doc, aquamarine::aquamarine)]
 /// Secure key/value storage for Matrix users.
 ///
 /// The `SecretStore` struct encapsulates the secret storage mechanism for
@@ -51,16 +50,7 @@ use crate::{Client, encryption::backups::EnableBackupError};
 /// Matrix user's data.
 ///
 /// **Data Flow Overview:**
-/// ```mermaid
-/// flowchart LR
-///    subgraph Client
-///        SecretStore
-///    end
-///    subgraph Homeserver
-///        data[Account Data]
-///    end
-///    SecretStore <== Encrypted ==> data
-/// ```
+#[doc = simple_mermaid::mermaid!("secret_store_data_flow.mmd")]
 ///
 /// **Note**: It's important to emphasize that the `SecretStore` should not be
 /// used for storing large volumes of data due to its nature as a key/value

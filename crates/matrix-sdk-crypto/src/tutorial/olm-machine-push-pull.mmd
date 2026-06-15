@@ -1,0 +1,6 @@
+flowchart LR
+    homeserver[Homeserver]
+    client[OlmMachine]
+
+    homeserver -- pull --> client
+    client -- push --> homeserver

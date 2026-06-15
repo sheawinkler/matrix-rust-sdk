@@ -46,7 +46,6 @@ experimental-push-secrets = []
 
 [dependencies]
 aes = { version = "0.8.4", default-features = false }
-aquamarine.workspace = true
 as_variant.workspace = true
 async-trait.workspace = true
 bs58 = { version = "0.5.1", default-features = false, features = ["std"] }
@@ -70,6 +69,7 @@ ruma = { workspace = true, features = ["rand", "unstable-msc3814"] }
 serde = { workspace = true, features = ["derive", "rc"] }
 serde_json.workspace = true
 sha2.workspace = true
+simple-mermaid.workspace = true
 subtle = { version = "2.6.1", default-features = false, features = ["std", "i128"] }
 thiserror.workspace = true
 time = { version = "0.3.47", default-features = false, features = ["std", "formatting"] }

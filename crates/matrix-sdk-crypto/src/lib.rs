@@ -162,7 +162,6 @@ pub enum RoomEventDecryptionResult {
     UnableToDecrypt(UnableToDecryptInfo),
 }
 
-#[cfg_attr(doc, aquamarine::aquamarine)]
 /// A step by step guide that explains how to include [end-to-end-encryption]
 /// support in a [Matrix] client library.
 ///
@@ -216,39 +215,11 @@ pub enum RoomEventDecryptionResult {
 ///
 /// The following chart displays how communication between two clients using a
 /// server in the middle usually works.
-///
-/// ```mermaid
-/// flowchart LR
-///     alice[Alice]
-///     bob[Bob]
-///     subgraph Homeserver
-///         direction LR
-///         outbox[Alice outbox]
-///         inbox[Bob inbox]
-///         outbox -. unencrypted .-> inbox
-///     end
-///
-///     alice -- encrypted --> outbox
-///     inbox -- encrypted --> bob
-/// ```
+#[doc = simple_mermaid::mermaid!("tutorial/client-server-transport.mmd")]
 ///
 /// The next chart, instead, displays how the same flow is happening in a
 /// end-to-end-encrypted world.
-///
-/// ```mermaid
-/// flowchart LR
-///     alice[Alice]
-///     bob[Bob]
-///     subgraph Homeserver
-///         direction LR
-///         outbox[Alice outbox]
-///         inbox[Bob inbox]
-///         outbox == encrypted ==> inbox
-///     end
-///
-///     alice == encrypted ==> outbox
-///     inbox == encrypted ==> bob
-/// ```
+#[doc = simple_mermaid::mermaid!("tutorial/e2ee-transport.mmd")]
 ///
 /// Note that the path from the outbox to the inbox is now encrypted as well.
 ///
@@ -273,19 +244,7 @@ pub enum RoomEventDecryptionResult {
 /// their public key to the public key directory. Other users can then search
 /// the directory to find the public key of the user they wish to communicate
 /// with, and download it to their own device.
-///
-/// ```mermaid
-/// flowchart LR
-///     alice[Alice]
-///     subgraph homeserver[Homeserver]
-///         direction LR
-///         directory[(Public key directory)]
-///     end
-///     bob[Bob]
-///
-///     alice -- upload keys --> directory
-///     directory -- download keys --> bob
-/// ```
+#[doc = simple_mermaid::mermaid!("tutorial/public-key-directory.mmd")]
 ///
 /// Once a user has the other user's public key, they can use it to establish an
 /// end-to-end encrypted channel using a [key-agreement protocol].
@@ -300,25 +259,7 @@ pub enum RoomEventDecryptionResult {
 ///
 /// The use of one-time prekeys ensures that the shared secret key is different
 /// for each session, even if the same identity keys are used.
-///
-/// ```mermaid
-/// flowchart LR
-/// subgraph alice_keys[Alice Keys]
-///     direction TB
-///     alice_key[Alice's identity key]
-///     alice_base_key[Alice's one-time key]
-/// end
-///
-/// subgraph bob_keys[Bob Keys]
-///     direction TB
-///     bob_key[Bob's identity key]
-///     bob_one_time[Bob's one-time key]
-/// end
-///
-/// alice_key <--> bob_one_time
-/// alice_base_key <--> bob_one_time
-/// alice_base_key <--> bob_key
-/// ```
+#[doc = simple_mermaid::mermaid!("tutorial/triple-diffie-hellman.mmd")]
 ///
 /// Similar to [X3DH] (Extended Triple Diffie-Hellman) key agreement protocol
 ///
@@ -353,15 +294,7 @@ pub enum RoomEventDecryptionResult {
 ///
 /// In a manner, we're pulling data from the server, we update our internal
 /// state based on the data and in turn push data back to the server.
-///
-/// ```mermaid
-/// flowchart LR
-///     homeserver[Homeserver]
-///     client[OlmMachine]
-///
-///     homeserver -- pull --> client
-///     client -- push --> homeserver
-/// ```
+#[doc = simple_mermaid::mermaid!("tutorial/olm-machine-push-pull.mmd")]
 ///
 /// ## Initializing the state machine
 ///
@@ -424,18 +357,7 @@ pub enum RoomEventDecryptionResult {
 /// 3. [Individual messages need to be decrypted](#decrypting-room-events).
 ///
 /// The simplified flowchart
-/// ```mermaid
-/// graph TD
-///     sync[Sync with the homeserver]
-///     receive_changes[Push E2EE related changes into the state machine]
-///     send_outgoing_requests[Send all outgoing requests to the homeserver]
-///     decrypt[Process the rest of the sync]
-///
-///     sync --> receive_changes;
-///     receive_changes --> send_outgoing_requests;
-///     send_outgoing_requests --> decrypt;
-///     decrypt -- repeat --> sync;
-/// ```
+#[doc = simple_mermaid::mermaid!("tutorial/decryption-flow.mmd")]
 ///
 /// ## Uploading identity and one-time keys.
 ///
@@ -724,22 +646,7 @@ pub enum RoomEventDecryptionResult {
 ///
 /// The process for enabling encryption in a two-device scenario is also
 /// depicted in the following sequence diagram:
-///
-/// ```mermaid
-/// sequenceDiagram
-/// actor Alice
-/// participant Homeserver
-/// actor Bob
-///
-/// Alice->>Homeserver: Download Bob's one-time prekey
-/// Homeserver->>Alice: Bob's one-time prekey
-/// Alice->>Alice: Encrypt the room key
-/// Alice->>Homeserver: Send the room key to each of Bob's devices
-/// Homeserver->>Bob: Deliver the room key
-/// Alice->>Alice: Encrypt the message
-/// Alice->>Homeserver: Send the encrypted message
-/// Homeserver->>Bob: Deliver the encrypted message
-/// ```
+#[doc = simple_mermaid::mermaid!("tutorial/encryption-sequence.mmd")]
 ///
 /// In the following subsections, we will provide a step-by-step guide on how to
 /// enable the encryption of messages using the OlmMachine. We will outline the
@@ -761,18 +668,7 @@ pub enum RoomEventDecryptionResult {
 /// user]" section.
 ///
 /// A simplified sequence diagram of the process can also be found below.
-///
-/// ```mermaid
-/// sequenceDiagram
-/// actor Alice
-/// participant Homeserver
-///
-/// Alice->>Homeserver: Sync with the homeserver
-/// Homeserver->>Alice: Users whose device list has changed
-/// Alice->>Alice: Mark user's devicel list as outdated
-/// Alice->>Homeserver: Ask the server for the new device list of all the outdated users
-/// Alice->>Alice: Update the local device list and mark the users as up-to-date
-/// ```
+#[doc = simple_mermaid::mermaid!("tutorial/device-list-tracking.mmd")]
 ///
 /// The OlmMachine refers to users whose devices we are tracking as "tracked
 /// users" and utilizes the [`OlmMachine::update_tracked_users()`] method to

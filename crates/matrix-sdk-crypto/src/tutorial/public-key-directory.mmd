@@ -1,0 +1,10 @@
+flowchart LR
+    alice[Alice]
+    subgraph homeserver[Homeserver]
+        direction LR
+        directory[(Public key directory)]
+    end
+    bob[Bob]
+
+    alice -- upload keys --> directory
+    directory -- download keys --> bob
